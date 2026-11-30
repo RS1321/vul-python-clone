@@ -1,9 +1,9 @@
 {
   "generated_from": "review_results\\validated-analysis\\summary-by-condition.json",
-  "source_sha256": "d76be4f940376cd21e773d6092fea5f1a4df9f65c701e62a15aca51a5873ba2a",
-  "status_sha256": "1f7cbc499501acbed46d38a43f75110514ef8ea51aaaf7859a0e7a9d29c503ae",
-  "snapshot_utc": "2026-11-09T12:52:45.290689+00:00",
-  "plotter_sha256": "ff78927d3033567feda7063b165884404d9c88f39ed13a38c459a2242581899d",
+  "source_sha256": "2171b91110555186f5308a4f9bcff8c9731394841a3f046cdee10159a98072a5",
+  "status_sha256": "f6c2a632d65c9499ac04dfb4458558d8cc9bf64ba3e0cf77bc7065ae0645275e",
+  "snapshot_utc": "2026-11-30T13:18:21.154035+00:00",
+  "plotter_sha256": "8094749e1172eeff34b38618dfbf5ecf8c62b9f8fd15f9c889ee255f66fea281",
   "rows": [
     {
       "model": "gemma-4-26b-a4b-it",
@@ -230,12 +230,12 @@
       "model": "gemma-4-26b-a4b-it",
       "dataset": "synthetic",
       "condition": "A_strict",
-      "repetitions": 1,
-      "mean_resolution_rate": 0.3793103448275862,
+      "repetitions": 2,
+      "mean_resolution_rate": 0.3620689655172414,
       "resolution_repetition_ci95": null,
       "mean_joint_rate": 0.0,
       "joint_unknown_findings": 0,
-      "mean_new_alerts": 1
+      "mean_new_alerts": 0.5
     },
     {
       "model": "gemma-4-26b-a4b-it",
@@ -252,12 +252,12 @@
       "model": "gemma-4-26b-a4b-it",
       "dataset": "synthetic",
       "condition": "no_examples",
-      "repetitions": 0,
-      "mean_resolution_rate": null,
+      "repetitions": 1,
+      "mean_resolution_rate": 0.41379310344827586,
       "resolution_repetition_ci95": null,
-      "mean_joint_rate": null,
+      "mean_joint_rate": 0.0,
       "joint_unknown_findings": 0,
-      "mean_new_alerts": null
+      "mean_new_alerts": 0
     },
     {
       "model": "gemma-4-26b-a4b-it",
@@ -285,9 +285,12 @@
       "model": "gemma-4-26b-a4b-it",
       "dataset": "pygoat",
       "condition": "A",
-      "repetitions": 1,
-      "mean_resolution_rate": 0.6774193548387096,
-      "resolution_repetition_ci95": null,
+      "repetitions": 3,
+      "mean_resolution_rate": 0.6666666666666666,
+      "resolution_repetition_ci95": [
+        0.6612903225806451,
+        0.6774193548387096
+      ],
       "mean_joint_rate": 0.0,
       "joint_unknown_findings": 0,
       "mean_new_alerts": 1
@@ -310,12 +313,15 @@
       "model": "gemma-4-26b-a4b-it",
       "dataset": "pygoat",
       "condition": "A_strict",
-      "repetitions": 2,
-      "mean_resolution_rate": 0.6612903225806451,
-      "resolution_repetition_ci95": null,
+      "repetitions": 3,
+      "mean_resolution_rate": 0.6666666666666666,
+      "resolution_repetition_ci95": [
+        0.6451612903225806,
+        0.6774193548387096
+      ],
       "mean_joint_rate": 0.0,
       "joint_unknown_findings": 0,
-      "mean_new_alerts": 1.5
+      "mean_new_alerts": 1.3333333333333333
     },
     {
       "model": "gemma-4-26b-a4b-it",
@@ -1416,34 +1422,43 @@
       "model": "qwen2.5-coder-3b-instruct-q4km",
       "dataset": "pygoat",
       "condition": "A",
-      "repetitions": 0,
-      "mean_resolution_rate": null,
-      "resolution_repetition_ci95": null,
-      "mean_joint_rate": null,
+      "repetitions": 3,
+      "mean_resolution_rate": 0.19892473118279572,
+      "resolution_repetition_ci95": [
+        0.17741935483870966,
+        0.20967741935483872
+      ],
+      "mean_joint_rate": 0.19892473118279572,
       "joint_unknown_findings": 0,
-      "mean_new_alerts": null
+      "mean_new_alerts": 0
     },
     {
       "model": "qwen2.5-coder-3b-instruct-q4km",
       "dataset": "pygoat",
       "condition": "B",
-      "repetitions": 0,
-      "mean_resolution_rate": null,
-      "resolution_repetition_ci95": null,
-      "mean_joint_rate": null,
+      "repetitions": 3,
+      "mean_resolution_rate": 0.22043010752688172,
+      "resolution_repetition_ci95": [
+        0.20967741935483872,
+        0.22580645161290322
+      ],
+      "mean_joint_rate": 0.22043010752688172,
       "joint_unknown_findings": 0,
-      "mean_new_alerts": null
+      "mean_new_alerts": 0
     },
     {
       "model": "qwen2.5-coder-3b-instruct-q4km",
       "dataset": "pygoat",
       "condition": "A_strict",
-      "repetitions": 0,
-      "mean_resolution_rate": null,
-      "resolution_repetition_ci95": null,
-      "mean_joint_rate": null,
+      "repetitions": 3,
+      "mean_resolution_rate": 0.24193548387096775,
+      "resolution_repetition_ci95": [
+        0.22580645161290322,
+        0.25806451612903225
+      ],
+      "mean_joint_rate": 0.24193548387096775,
       "joint_unknown_findings": 0,
-      "mean_new_alerts": null
+      "mean_new_alerts": 0
     },
     {
       "model": "qwen2.5-coder-3b-instruct-q4km",
@@ -1471,12 +1486,15 @@
       "model": "qwen2.5-coder-3b-instruct-q4km",
       "dataset": "pygoat",
       "condition": "C",
-      "repetitions": 0,
-      "mean_resolution_rate": null,
-      "resolution_repetition_ci95": null,
-      "mean_joint_rate": null,
+      "repetitions": 3,
+      "mean_resolution_rate": 0.25806451612903225,
+      "resolution_repetition_ci95": [
+        0.25806451612903225,
+        0.25806451612903225
+      ],
+      "mean_joint_rate": 0.25806451612903225,
       "joint_unknown_findings": 0,
-      "mean_new_alerts": null
+      "mean_new_alerts": 0
     },
     {
       "model": "qwen2.5-coder-3b-instruct-q4km",
@@ -1759,10 +1777,13 @@
       "model": "qwen2.5-coder-7b-instruct-q4km",
       "dataset": "pygoat",
       "condition": "B",
-      "repetitions": 2,
-      "mean_resolution_rate": 0.008064516129032258,
-      "resolution_repetition_ci95": null,
-      "mean_joint_rate": 0.008064516129032258,
+      "repetitions": 3,
+      "mean_resolution_rate": 0.01075268817204301,
+      "resolution_repetition_ci95": [
+        0.0,
+        0.016129032258064516
+      ],
+      "mean_joint_rate": 0.01075268817204301,
       "joint_unknown_findings": 0,
       "mean_new_alerts": 0
     },
@@ -1795,12 +1816,12 @@
       "model": "qwen2.5-coder-7b-instruct-q4km",
       "dataset": "pygoat",
       "condition": "no_examples",
-      "repetitions": 0,
-      "mean_resolution_rate": null,
+      "repetitions": 1,
+      "mean_resolution_rate": 0.016129032258064516,
       "resolution_repetition_ci95": null,
-      "mean_joint_rate": null,
+      "mean_joint_rate": 0.016129032258064516,
       "joint_unknown_findings": 0,
-      "mean_new_alerts": null
+      "mean_new_alerts": 0
     },
     {
       "model": "qwen2.5-coder-7b-instruct-q4km",
@@ -1820,12 +1841,12 @@
       "model": "qwen2.5-coder-7b-instruct-q4km",
       "dataset": "pygoat",
       "condition": "simple",
-      "repetitions": 0,
-      "mean_resolution_rate": null,
+      "repetitions": 1,
+      "mean_resolution_rate": 0.016129032258064516,
       "resolution_repetition_ci95": null,
-      "mean_joint_rate": null,
+      "mean_joint_rate": 0.016129032258064516,
       "joint_unknown_findings": 0,
-      "mean_new_alerts": null
+      "mean_new_alerts": 0
     }
   ],
   "interpretation": "Fixed-subject descriptive repetition intervals; incomplete rows explicit. No independent-finding or architecture-generalization claim."

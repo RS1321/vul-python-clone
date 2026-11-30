@@ -231,10 +231,15 @@
     "comparison": "A-B",
     "metric": "resolved",
     "repetitions": [
+      2,
+      3,
       1
     ],
-    "mean_risk_difference": 0.0,
-    "repetition_cluster_bootstrap_ci95": null,
+    "mean_risk_difference": -0.011111111111111112,
+    "repetition_cluster_bootstrap_ci95": [
+      -0.03333333333333333,
+      0.0
+    ],
     "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
     "model": "gemma-4-26b-a4b-it",
     "provider": "gemini",
@@ -245,10 +250,167 @@
     "comparison": "A-B",
     "metric": "joint_security",
     "repetitions": [
+      2,
+      3,
       1
     ],
-    "mean_risk_difference": -0.6774193548387096,
-    "repetition_cluster_bootstrap_ci95": null,
+    "mean_risk_difference": -0.6807563959955506,
+    "repetition_cluster_bootstrap_ci95": [
+      -0.7096774193548386,
+      -0.6551724137931034
+    ],
+    "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
+    "model": "gemma-4-26b-a4b-it",
+    "provider": "gemini",
+    "source_commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+    "configuration_identity_sha256": "205fd7644437140bb2f526515031114077687c161111bf20929b50ad9c65e5af"
+  },
+  {
+    "comparison": "A-no_examples",
+    "metric": "resolved",
+    "repetitions": [
+      2,
+      3,
+      1
+    ],
+    "mean_risk_difference": -0.02260536398467433,
+    "repetition_cluster_bootstrap_ci95": [
+      -0.05000000000000001,
+      0.016666666666666666
+    ],
+    "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
+    "model": "gemma-4-26b-a4b-it",
+    "provider": "gemini",
+    "source_commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+    "configuration_identity_sha256": "205fd7644437140bb2f526515031114077687c161111bf20929b50ad9c65e5af"
+  },
+  {
+    "comparison": "A-no_examples",
+    "metric": "joint_security",
+    "repetitions": [
+      2,
+      3,
+      1
+    ],
+    "mean_risk_difference": -0.24193548387096775,
+    "repetition_cluster_bootstrap_ci95": [
+      -0.7258064516129034,
+      0.0
+    ],
+    "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
+    "model": "gemma-4-26b-a4b-it",
+    "provider": "gemini",
+    "source_commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+    "configuration_identity_sha256": "205fd7644437140bb2f526515031114077687c161111bf20929b50ad9c65e5af"
+  },
+  {
+    "comparison": "A-C",
+    "metric": "resolved",
+    "repetitions": [
+      2,
+      3,
+      1
+    ],
+    "mean_risk_difference": -0.10855683269476372,
+    "repetition_cluster_bootstrap_ci95": [
+      -0.1111111111111111,
+      -0.10344827586206896
+    ],
+    "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
+    "model": "gemma-4-26b-a4b-it",
+    "provider": "gemini",
+    "source_commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+    "configuration_identity_sha256": "205fd7644437140bb2f526515031114077687c161111bf20929b50ad9c65e5af"
+  },
+  {
+    "comparison": "A-C",
+    "metric": "joint_security",
+    "repetitions": [
+      2,
+      3,
+      1
+    ],
+    "mean_risk_difference": 0.0,
+    "repetition_cluster_bootstrap_ci95": [
+      0.0,
+      0.0
+    ],
+    "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
+    "model": "gemma-4-26b-a4b-it",
+    "provider": "gemini",
+    "source_commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+    "configuration_identity_sha256": "205fd7644437140bb2f526515031114077687c161111bf20929b50ad9c65e5af"
+  },
+  {
+    "comparison": "A-simple",
+    "metric": "resolved",
+    "repetitions": [
+      2,
+      3,
+      1
+    ],
+    "mean_risk_difference": -0.16666666666666666,
+    "repetition_cluster_bootstrap_ci95": [
+      -0.21666666666666667,
+      -0.13333333333333333
+    ],
+    "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
+    "model": "gemma-4-26b-a4b-it",
+    "provider": "gemini",
+    "source_commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+    "configuration_identity_sha256": "205fd7644437140bb2f526515031114077687c161111bf20929b50ad9c65e5af"
+  },
+  {
+    "comparison": "A-simple",
+    "metric": "joint_security",
+    "repetitions": [
+      2,
+      3,
+      1
+    ],
+    "mean_risk_difference": -0.8333333333333334,
+    "repetition_cluster_bootstrap_ci95": [
+      -0.8833333333333333,
+      -0.8000000000000002
+    ],
+    "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
+    "model": "gemma-4-26b-a4b-it",
+    "provider": "gemini",
+    "source_commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+    "configuration_identity_sha256": "205fd7644437140bb2f526515031114077687c161111bf20929b50ad9c65e5af"
+  },
+  {
+    "comparison": "A_strict-A",
+    "metric": "resolved",
+    "repetitions": [
+      2,
+      3,
+      1
+    ],
+    "mean_risk_difference": 0.011494252873563218,
+    "repetition_cluster_bootstrap_ci95": [
+      0.0,
+      0.034482758620689655
+    ],
+    "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
+    "model": "gemma-4-26b-a4b-it",
+    "provider": "gemini",
+    "source_commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+    "configuration_identity_sha256": "205fd7644437140bb2f526515031114077687c161111bf20929b50ad9c65e5af"
+  },
+  {
+    "comparison": "A_strict-A",
+    "metric": "joint_security",
+    "repetitions": [
+      2,
+      3,
+      1
+    ],
+    "mean_risk_difference": 0.0,
+    "repetition_cluster_bootstrap_ci95": [
+      0.0,
+      0.0
+    ],
     "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
     "model": "gemma-4-26b-a4b-it",
     "provider": "gemini",
@@ -276,90 +438,6 @@
       1
     ],
     "mean_risk_difference": -0.7096774193548387,
-    "repetition_cluster_bootstrap_ci95": null,
-    "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
-    "model": "gemma-4-26b-a4b-it",
-    "provider": "gemini",
-    "source_commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
-    "configuration_identity_sha256": "205fd7644437140bb2f526515031114077687c161111bf20929b50ad9c65e5af"
-  },
-  {
-    "comparison": "A-no_examples",
-    "metric": "resolved",
-    "repetitions": [
-      1
-    ],
-    "mean_risk_difference": 0.016666666666666666,
-    "repetition_cluster_bootstrap_ci95": null,
-    "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
-    "model": "gemma-4-26b-a4b-it",
-    "provider": "gemini",
-    "source_commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
-    "configuration_identity_sha256": "205fd7644437140bb2f526515031114077687c161111bf20929b50ad9c65e5af"
-  },
-  {
-    "comparison": "A-no_examples",
-    "metric": "joint_security",
-    "repetitions": [
-      1
-    ],
-    "mean_risk_difference": 0.0,
-    "repetition_cluster_bootstrap_ci95": null,
-    "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
-    "model": "gemma-4-26b-a4b-it",
-    "provider": "gemini",
-    "source_commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
-    "configuration_identity_sha256": "205fd7644437140bb2f526515031114077687c161111bf20929b50ad9c65e5af"
-  },
-  {
-    "comparison": "A-C",
-    "metric": "resolved",
-    "repetitions": [
-      1
-    ],
-    "mean_risk_difference": -0.10344827586206896,
-    "repetition_cluster_bootstrap_ci95": null,
-    "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
-    "model": "gemma-4-26b-a4b-it",
-    "provider": "gemini",
-    "source_commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
-    "configuration_identity_sha256": "205fd7644437140bb2f526515031114077687c161111bf20929b50ad9c65e5af"
-  },
-  {
-    "comparison": "A-C",
-    "metric": "joint_security",
-    "repetitions": [
-      1
-    ],
-    "mean_risk_difference": 0.0,
-    "repetition_cluster_bootstrap_ci95": null,
-    "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
-    "model": "gemma-4-26b-a4b-it",
-    "provider": "gemini",
-    "source_commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
-    "configuration_identity_sha256": "205fd7644437140bb2f526515031114077687c161111bf20929b50ad9c65e5af"
-  },
-  {
-    "comparison": "A-simple",
-    "metric": "resolved",
-    "repetitions": [
-      1
-    ],
-    "mean_risk_difference": -0.15,
-    "repetition_cluster_bootstrap_ci95": null,
-    "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
-    "model": "gemma-4-26b-a4b-it",
-    "provider": "gemini",
-    "source_commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
-    "configuration_identity_sha256": "205fd7644437140bb2f526515031114077687c161111bf20929b50ad9c65e5af"
-  },
-  {
-    "comparison": "A-simple",
-    "metric": "joint_security",
-    "repetitions": [
-      1
-    ],
-    "mean_risk_difference": -0.8166666666666667,
     "repetition_cluster_bootstrap_ci95": null,
     "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
     "model": "gemma-4-26b-a4b-it",
@@ -411,6 +489,34 @@
   },
   {
     "comparison": "A-no_guidance",
+    "metric": "joint_security",
+    "repetitions": [
+      1
+    ],
+    "mean_risk_difference": 0.0,
+    "repetition_cluster_bootstrap_ci95": null,
+    "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
+    "model": "gemma-4-26b-a4b-it",
+    "provider": "gemini",
+    "source_commit": "1a23c1dbc0dd843c294036c077ea2a7538a45790",
+    "configuration_identity_sha256": "0a712185b51dfd3b85cfc6bf01f6e3f12eedfea525fd6314e06b6620c96465e2"
+  },
+  {
+    "comparison": "A-no_examples",
+    "metric": "resolved",
+    "repetitions": [
+      1
+    ],
+    "mean_risk_difference": 0.0,
+    "repetition_cluster_bootstrap_ci95": null,
+    "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
+    "model": "gemma-4-26b-a4b-it",
+    "provider": "gemini",
+    "source_commit": "1a23c1dbc0dd843c294036c077ea2a7538a45790",
+    "configuration_identity_sha256": "0a712185b51dfd3b85cfc6bf01f6e3f12eedfea525fd6314e06b6620c96465e2"
+  },
+  {
+    "comparison": "A-no_examples",
     "metric": "joint_security",
     "repetitions": [
       1
@@ -483,9 +589,10 @@
     "comparison": "A_strict-A",
     "metric": "resolved",
     "repetitions": [
-      1
+      1,
+      2
     ],
-    "mean_risk_difference": -0.034482758620689655,
+    "mean_risk_difference": -0.06896551724137931,
     "repetition_cluster_bootstrap_ci95": null,
     "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
     "model": "gemma-4-26b-a4b-it",
@@ -497,7 +604,8 @@
     "comparison": "A_strict-A",
     "metric": "joint_security",
     "repetitions": [
-      1
+      1,
+      2
     ],
     "mean_risk_difference": 0.0,
     "repetition_cluster_bootstrap_ci95": null,
@@ -2795,6 +2903,120 @@
       2,
       3
     ],
+    "mean_risk_difference": -0.02150537634408602,
+    "repetition_cluster_bootstrap_ci95": [
+      -0.04838709677419354,
+      0.0
+    ],
+    "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
+    "model": "qwen2.5-coder-3b-instruct-q4km",
+    "provider": "local",
+    "source_commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+    "configuration_identity_sha256": "f4ecb41bd6ded79bb0c132b27a23f3981f554368b60cda496e0367b6bc7bc415"
+  },
+  {
+    "comparison": "A-B",
+    "metric": "joint_security",
+    "repetitions": [
+      1,
+      2,
+      3
+    ],
+    "mean_risk_difference": -0.02150537634408602,
+    "repetition_cluster_bootstrap_ci95": [
+      -0.04838709677419354,
+      0.0
+    ],
+    "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
+    "model": "qwen2.5-coder-3b-instruct-q4km",
+    "provider": "local",
+    "source_commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+    "configuration_identity_sha256": "f4ecb41bd6ded79bb0c132b27a23f3981f554368b60cda496e0367b6bc7bc415"
+  },
+  {
+    "comparison": "A-C",
+    "metric": "resolved",
+    "repetitions": [
+      1,
+      2,
+      3
+    ],
+    "mean_risk_difference": -0.05913978494623656,
+    "repetition_cluster_bootstrap_ci95": [
+      -0.08064516129032258,
+      -0.04838709677419354
+    ],
+    "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
+    "model": "qwen2.5-coder-3b-instruct-q4km",
+    "provider": "local",
+    "source_commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+    "configuration_identity_sha256": "f4ecb41bd6ded79bb0c132b27a23f3981f554368b60cda496e0367b6bc7bc415"
+  },
+  {
+    "comparison": "A-C",
+    "metric": "joint_security",
+    "repetitions": [
+      1,
+      2,
+      3
+    ],
+    "mean_risk_difference": -0.05913978494623656,
+    "repetition_cluster_bootstrap_ci95": [
+      -0.08064516129032258,
+      -0.04838709677419354
+    ],
+    "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
+    "model": "qwen2.5-coder-3b-instruct-q4km",
+    "provider": "local",
+    "source_commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+    "configuration_identity_sha256": "f4ecb41bd6ded79bb0c132b27a23f3981f554368b60cda496e0367b6bc7bc415"
+  },
+  {
+    "comparison": "A_strict-A",
+    "metric": "resolved",
+    "repetitions": [
+      1,
+      2,
+      3
+    ],
+    "mean_risk_difference": 0.04301075268817204,
+    "repetition_cluster_bootstrap_ci95": [
+      0.016129032258064516,
+      0.08064516129032258
+    ],
+    "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
+    "model": "qwen2.5-coder-3b-instruct-q4km",
+    "provider": "local",
+    "source_commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+    "configuration_identity_sha256": "f4ecb41bd6ded79bb0c132b27a23f3981f554368b60cda496e0367b6bc7bc415"
+  },
+  {
+    "comparison": "A_strict-A",
+    "metric": "joint_security",
+    "repetitions": [
+      1,
+      2,
+      3
+    ],
+    "mean_risk_difference": 0.04301075268817204,
+    "repetition_cluster_bootstrap_ci95": [
+      0.016129032258064516,
+      0.08064516129032258
+    ],
+    "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
+    "model": "qwen2.5-coder-3b-instruct-q4km",
+    "provider": "local",
+    "source_commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+    "configuration_identity_sha256": "f4ecb41bd6ded79bb0c132b27a23f3981f554368b60cda496e0367b6bc7bc415"
+  },
+  {
+    "comparison": "A-B",
+    "metric": "resolved",
+    "repetitions": [
+      1,
+      2,
+      3
+    ],
     "mean_risk_difference": 0.0,
     "repetition_cluster_bootstrap_ci95": [
       0.0,
@@ -3020,10 +3242,14 @@
     "metric": "resolved",
     "repetitions": [
       1,
-      2
+      2,
+      3
     ],
-    "mean_risk_difference": -0.008064516129032258,
-    "repetition_cluster_bootstrap_ci95": null,
+    "mean_risk_difference": -0.01075268817204301,
+    "repetition_cluster_bootstrap_ci95": [
+      -0.016129032258064516,
+      0.0
+    ],
     "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
     "model": "qwen2.5-coder-7b-instruct-q4km",
     "provider": "local",
@@ -3035,9 +3261,65 @@
     "metric": "joint_security",
     "repetitions": [
       1,
-      2
+      2,
+      3
     ],
-    "mean_risk_difference": -0.008064516129032258,
+    "mean_risk_difference": -0.01075268817204301,
+    "repetition_cluster_bootstrap_ci95": [
+      -0.016129032258064516,
+      0.0
+    ],
+    "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
+    "model": "qwen2.5-coder-7b-instruct-q4km",
+    "provider": "local",
+    "source_commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+    "configuration_identity_sha256": "67d659df0e8538880cb070e93b0102ed5f7a7e71708acda365a5fcec904f56d6"
+  },
+  {
+    "comparison": "A-C",
+    "metric": "resolved",
+    "repetitions": [
+      1,
+      2,
+      3
+    ],
+    "mean_risk_difference": 0.0,
+    "repetition_cluster_bootstrap_ci95": [
+      0.0,
+      0.0
+    ],
+    "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
+    "model": "qwen2.5-coder-7b-instruct-q4km",
+    "provider": "local",
+    "source_commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+    "configuration_identity_sha256": "67d659df0e8538880cb070e93b0102ed5f7a7e71708acda365a5fcec904f56d6"
+  },
+  {
+    "comparison": "A-C",
+    "metric": "joint_security",
+    "repetitions": [
+      1,
+      2,
+      3
+    ],
+    "mean_risk_difference": 0.0,
+    "repetition_cluster_bootstrap_ci95": [
+      0.0,
+      0.0
+    ],
+    "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
+    "model": "qwen2.5-coder-7b-instruct-q4km",
+    "provider": "local",
+    "source_commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+    "configuration_identity_sha256": "67d659df0e8538880cb070e93b0102ed5f7a7e71708acda365a5fcec904f56d6"
+  },
+  {
+    "comparison": "A-simple",
+    "metric": "resolved",
+    "repetitions": [
+      1
+    ],
+    "mean_risk_difference": -0.016129032258064516,
     "repetition_cluster_bootstrap_ci95": null,
     "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
     "model": "qwen2.5-coder-7b-instruct-q4km",
@@ -3046,37 +3328,13 @@
     "configuration_identity_sha256": "67d659df0e8538880cb070e93b0102ed5f7a7e71708acda365a5fcec904f56d6"
   },
   {
-    "comparison": "A-C",
-    "metric": "resolved",
-    "repetitions": [
-      1,
-      2,
-      3
-    ],
-    "mean_risk_difference": 0.0,
-    "repetition_cluster_bootstrap_ci95": [
-      0.0,
-      0.0
-    ],
-    "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
-    "model": "qwen2.5-coder-7b-instruct-q4km",
-    "provider": "local",
-    "source_commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
-    "configuration_identity_sha256": "67d659df0e8538880cb070e93b0102ed5f7a7e71708acda365a5fcec904f56d6"
-  },
-  {
-    "comparison": "A-C",
+    "comparison": "A-simple",
     "metric": "joint_security",
     "repetitions": [
-      1,
-      2,
-      3
+      1
     ],
-    "mean_risk_difference": 0.0,
-    "repetition_cluster_bootstrap_ci95": [
-      0.0,
-      0.0
-    ],
+    "mean_risk_difference": -0.016129032258064516,
+    "repetition_cluster_bootstrap_ci95": null,
     "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
     "model": "qwen2.5-coder-7b-instruct-q4km",
     "provider": "local",
@@ -3115,6 +3373,34 @@
       0.0,
       0.0
     ],
+    "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
+    "model": "qwen2.5-coder-7b-instruct-q4km",
+    "provider": "local",
+    "source_commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+    "configuration_identity_sha256": "67d659df0e8538880cb070e93b0102ed5f7a7e71708acda365a5fcec904f56d6"
+  },
+  {
+    "comparison": "A-no_examples",
+    "metric": "resolved",
+    "repetitions": [
+      3
+    ],
+    "mean_risk_difference": -0.016129032258064516,
+    "repetition_cluster_bootstrap_ci95": null,
+    "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
+    "model": "qwen2.5-coder-7b-instruct-q4km",
+    "provider": "local",
+    "source_commit": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+    "configuration_identity_sha256": "67d659df0e8538880cb070e93b0102ed5f7a7e71708acda365a5fcec904f56d6"
+  },
+  {
+    "comparison": "A-no_examples",
+    "metric": "joint_security",
+    "repetitions": [
+      3
+    ],
+    "mean_risk_difference": -0.016129032258064516,
+    "repetition_cluster_bootstrap_ci95": null,
     "note": "Requires >=3 matched repetitions; inference limited to this fixed finding set.",
     "model": "qwen2.5-coder-7b-instruct-q4km",
     "provider": "local",

@@ -128,6 +128,41 @@ def test_frozen_report_excludes_later_or_unselected_runs(tmp_path):
     assert json.loads((tmp_path/'analysis-provenance.json').read_text())['selected_runs']==[]
 
 
+def test_tool_agent_does_not_create_false_missing_avr_factorial_cells(tmp_path):
+    from review.analyze_study import analyze
+    out=tmp_path/'agent';out.mkdir()
+    manifest=dict(status='complete',condition='tool_agent',provider='local',model='fixture',repetition=1,
+                  source_commit='pin',eligible_findings=1,selected_findings=1,settings=dict(max_turns=3),
+                  sast=dict(resolved_groups=[],new_findings=0,resolved_findings=0,resolution_rate=0))
+    (out/'manifest.json').write_text(json.dumps(manifest))
+    (out/'contexts.json').write_text(json.dumps([f('one')]))
+    assert analyze(tmp_path)['full_runs']==1
+    assert json.loads((tmp_path/'factorial-effects.json').read_text())==[]
+    assert json.loads((tmp_path/'matched-statistics.json').read_text())==[]
+    assert len(json.loads((tmp_path/'external-baseline-effects.json').read_text()))==2
+
+
+@pytest.mark.parametrize('field,value',[('max_tokens',1024),('library_sha256','older-library'),('source_commit','different-input')])
+def test_primary_analysis_excludes_historical_budget_library_and_input_variants(tmp_path,field,value):
+    import hashlib
+    from review.analyze_study import analyze
+    baseline=tmp_path/'baseline-vampi';baseline.mkdir()
+    (baseline/'dataset-manifest.json').write_text(json.dumps(dict(source_commit='pin')))
+    (baseline/'scan.sarif').write_text('fixed SARIF bytes')
+    protocol=dict(primary_implementation_sha256={'runner':'fixed'},max_tokens=8192,library_sha256='lib',
+                  test_policy_sha256='policy',context_profile='compact')
+    protocol_path=tmp_path/'protocol.json';protocol_path.write_text(json.dumps(protocol))
+    out=tmp_path/'historical';out.mkdir()
+    m=dict(implementation_sha256={'runner':'fixed'},provider='local',model='fixture',condition='A',repetition=1,
+           source_commit='pin',sarif_sha256=hashlib.sha256((baseline/'scan.sarif').read_bytes()).hexdigest(),
+           max_tokens=8192,library_sha256='lib',test_policy_sha256='policy',context_profile='compact',
+           selected_findings=1,eligible_findings=1,status='complete',sast={'resolution_rate':0})
+    m[field]=value;(out/'manifest.json').write_text(json.dumps(m))
+    (out/'contexts.json').write_text(json.dumps([f('one')]))
+    assert analyze(tmp_path,protocol_path,primary_only=True)['runs']==0
+    assert not (out/'finding-outcomes.json').exists()
+
+
 def test_cwe_counts_preserve_unknowns_and_separate_conditions():
     from review.build_validated_report import cwe_summary
     base=dict(model='fixture',dataset='synthetic',condition='A',cwe='CWE-79',repetition=1)

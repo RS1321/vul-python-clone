@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,7 +33,12 @@ def main():
     complete = status['completed_cells'] == status['planned_cells']
     heading = 'Completed study' if complete else f"Interim: {status['completed_cells']}/{status['planned_cells']} cells"
     short = lambda model:model.replace('qwen2.5-coder-','Qwen2.5 Coder ').replace('-instruct-q4km',' Q4_K_M').replace('gemma-4-26b-a4b-it','Gemma 4 26B A4B')
-    save = lambda figure,stem:[figure.savefig(out/(stem+'.'+extension),dpi=220) for extension in ('png','svg')]
+    def save(figure,stem):
+        for extension in ('png','svg'):
+            path=out/(stem+'.'+extension)
+            figure.savefig(path,dpi=220)
+            if extension=='svg':
+                path.write_bytes(re.sub(rb'[ \t]+(?=\r?$)',b'',path.read_bytes(),flags=re.M))
     for model in models:
         fig, axes = plt.subplots(2,2,figsize=(10.4,7.7),sharey=True)
         for ax,(dataset,title,baseline) in zip(axes.flat,subjects):

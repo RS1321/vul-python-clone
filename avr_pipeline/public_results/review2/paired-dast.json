@@ -11,14 +11,6 @@
       "40012": "Reflected XSS",
       "40018": "SQL injection"
     },
-    "source_verification": {
-      "status": "verified",
-      "tracked_files_checked": 17,
-      "differing_files": [],
-      "model_manifest_matches_scan": true,
-      "accepted_responses_replayed": 4,
-      "replayed_patch_sha256": "0210eab89909d7d56ea5ca0d701b354d62ff5dd7cfdbacc2eb3f640a9984ad18"
-    },
     "baseline": {
       "status": "complete",
       "alert_types": 7,
@@ -103,14 +95,6 @@
     "active_rule_labels": {
       "40012": "Reflected XSS",
       "40018": "SQL injection"
-    },
-    "source_verification": {
-      "status": "verified",
-      "tracked_files_checked": 33,
-      "differing_files": [],
-      "model_manifest_matches_scan": true,
-      "accepted_responses_replayed": 12,
-      "replayed_patch_sha256": "1761b60222713eed9bf5e058f513dfb5725f6f6fd81931e5309da8b35a463112"
     },
     "baseline": {
       "status": "complete",

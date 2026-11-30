@@ -15,6 +15,7 @@ from review.configuration_audit import ci_configuration, local_timeout
 from review.study_statistics import paired, repeated_cluster_ci, holm, wilson
 from review.evidence_io import recorded_outages
 from review.protocol_compatibility import budget_violations, matches_implementation, runner_hashes
+from review.continue_study import DATASETS, identity as declared_identity
 
 COMPARISONS = [('A', 'B'), ('A', 'no_guidance'), ('A', 'no_examples'), ('A', 'C'), ('A', 'simple'), ('A_strict', 'A')]
 
@@ -36,6 +37,14 @@ def analyze(root, protocol_path=None, output_root=None, primary_only=False, sele
     protocol_path = protocol_path or ROOT/'review/study-protocol.json'
     protocol = json.loads(protocol_path.read_text(encoding='utf-8'))
     cohort = json.loads((ROOT/protocol['cohort_file']).read_text(encoding='utf-8')) if protocol.get('cohort_file') else None
+    sources={}
+    if primary_only:
+        for dataset in DATASETS:
+            baseline=root/('baseline-'+dataset)
+            if (baseline/'dataset-manifest.json').exists() and (baseline/'scan.sarif').exists():
+                sources[dataset]=dict(source_commit=json.loads((baseline/'dataset-manifest.json').read_text(encoding='utf-8'))['source_commit'],
+                                      sarif_sha256=hashlib.sha256((baseline/'scan.sarif').read_bytes()).hexdigest())
+        if not sources:raise ValueError('Primary analysis requires the pinned baseline manifests and SARIF inputs')
     output_root = output_root or root
     output_root.mkdir(parents=True, exist_ok=True)
     ids = {int(e['cwe'].split('-')[1]) for e in json.loads((ROOT/'llm/guidance_library.review-2.json').read_text(encoding='utf-8'))['entries']}
@@ -53,6 +62,14 @@ def analyze(root, protocol_path=None, output_root=None, primary_only=False, sele
             continue
         if primary_only and m.get('condition') == 'tool_agent' and m.get('implementation_sha256',{}).get('review/runner.py') not in runner_hashes(protocol,m.get('provider')):
             continue
+        if primary_only:
+            if m.get('condition')!='tool_agent':
+                if declared_identity(m,protocol,sources) is None:continue
+            elif (not all(m.get(k)==protocol[k] for k in ('max_tokens','library_sha256','test_policy_sha256'))
+                  or not any(m.get('source_commit')==s['source_commit'] and m.get('sarif_sha256')==s['sarif_sha256'] for s in sources.values())
+                  or m.get('eligible_findings') is None or m.get('selected_findings')!=m.get('eligible_findings')
+                  or m.get('cross_file_only')):
+                continue
         if not (path.parent / 'contexts.json').exists():
             continue
         rows = export_run(path.parent, policy)
@@ -88,7 +105,8 @@ def analyze(root, protocol_path=None, output_root=None, primary_only=False, sele
                           'joint_true': sum(r['joint_security'] is True for r in rows),
                           'joint_unknown': sum(r['joint_security'] is None for r in rows)})
         if complete:
-            groups[(identity(m,protocol), m.get('repetition', 1))][m['condition']].append((path.parent.name, m, rows))
+            if m.get('condition')!='tool_agent':
+                groups[(identity(m,protocol), m.get('repetition', 1))][m['condition']].append((path.parent.name, m, rows))
             is_primary = matches_implementation(m, protocol)
             if is_primary and m['condition'] == 'A_strict':
                 raw = json.loads((path.parent/'results.json').read_text(encoding='utf-8'))
@@ -163,6 +181,7 @@ def analyze(root, protocol_path=None, output_root=None, primary_only=False, sele
                                   note='Requires >=3 matched repetitions; inference limited to this fixed finding set.'))
     baseline_effects = []
     for key,cells in baseline_cells.items():
+        if 'tool_agent' not in cells:continue
         for metric in ('resolved','joint_security'):
             row = dict(identity=json.loads(key), metric=metric, comparison='tool_agent-A',
                        status='missing_or_duplicate_method', n=0)

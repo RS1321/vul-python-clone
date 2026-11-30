@@ -1,15 +1,15 @@
 {
-  "generated_utc": "2026-11-09T12:52:45.290689+00:00",
+  "generated_utc": "2026-11-30T13:18:21.154035+00:00",
   "protocol_id": "review2-validated-2026-11-09-continuation1",
   "controlled_code_commit": "bb43ccdb4f012a46a83899b43cf4eddd481f96e9",
   "planned_cells": 420,
-  "completed_cells": 294,
-  "remaining_cells": 126,
+  "completed_cells": 314,
+  "remaining_cells": 106,
   "counts": {
-    "complete": 294,
-    "interrupted": 12,
-    "running": 3,
-    "not_run": 111
+    "complete": 314,
+    "interrupted": 8,
+    "running": 2,
+    "not_run": 96
   },
   "spending": "free/local only",
   "status_scope": "Verified local artifacts. not_run means no compatible local manifest yet and can include remote queued/running jobs whose evidence has not been imported.",
@@ -1357,10 +1357,27 @@
       "dataset": "synthetic",
       "condition": "A_strict",
       "repetition": 2,
-      "status": "running",
+      "status": "complete",
       "runs": [
         "gemma-4-26b-a4b-it-A_strict-synthetic-review2-validated-retry1-r2"
-      ]
+      ],
+      "resolved": 10,
+      "new_alerts": 0,
+      "accepted": 10,
+      "behavioral_tests": {
+        "status": "failed",
+        "returncode": 1,
+        "tests": 8,
+        "failures": [
+          "avr_pipeline.review.behavioral.test_synthetic::test_html_is_encoded",
+          "avr_pipeline.review.behavioral.test_synthetic::test_loopback_fetch_never_reaches_network",
+          "avr_pipeline.review.behavioral.test_synthetic::test_shell_input_rejected_before_execution",
+          "avr_pipeline.review.behavioral.test_synthetic::test_untrusted_pickle_never_deserialized",
+          "avr_pipeline.review.behavioral.test_synthetic::test_arbitrary_file_not_disclosed"
+        ],
+        "errors": 0,
+        "infrastructure_error": false
+      }
     },
     {
       "provider": "gemini",
@@ -1416,7 +1433,7 @@
       "dataset": "synthetic",
       "condition": "no_guidance",
       "repetition": 2,
-      "status": "interrupted",
+      "status": "running",
       "runs": [
         "gemma-4-26b-a4b-it-no_guidance-synthetic-review2-validated-retry1-r2"
       ]
@@ -1438,11 +1455,27 @@
       "dataset": "synthetic",
       "condition": "no_examples",
       "repetition": 1,
-      "status": "interrupted",
+      "status": "complete",
       "runs": [
         "gemma-4-26b-a4b-it-no_examples-synthetic-review2-recovery3-r1",
         "gemma-4-26b-a4b-it-no_examples-synthetic-review2-validated-retry1-r1"
-      ]
+      ],
+      "resolved": 12,
+      "new_alerts": 0,
+      "accepted": 13,
+      "behavioral_tests": {
+        "status": "failed",
+        "returncode": 1,
+        "tests": 8,
+        "failures": [
+          "avr_pipeline.review.behavioral.test_synthetic::test_html_is_encoded",
+          "avr_pipeline.review.behavioral.test_synthetic::test_loopback_fetch_never_reaches_network",
+          "avr_pipeline.review.behavioral.test_synthetic::test_shell_input_rejected_before_execution",
+          "avr_pipeline.review.behavioral.test_synthetic::test_arbitrary_file_not_disclosed"
+        ],
+        "errors": 0,
+        "infrastructure_error": false
+      }
     },
     {
       "provider": "gemini",
@@ -1452,6 +1485,7 @@
       "repetition": 2,
       "status": "interrupted",
       "runs": [
+        "gemma-4-26b-a4b-it-no_examples-synthetic-review2-syn-other3-r2",
         "gemma-4-26b-a4b-it-no_examples-synthetic-review2-validated-retry1-r2"
       ],
       "measurement_outages": {
@@ -1591,11 +1625,22 @@
       "dataset": "pygoat",
       "condition": "A",
       "repetition": 2,
-      "status": "interrupted",
+      "status": "complete",
       "runs": [
         "gemma-4-26b-a4b-it-A-pygoat-review2-recovery3-r2",
         "gemma-4-26b-a4b-it-A-pygoat-review2-validated-retry2-r2"
-      ]
+      ],
+      "resolved": 41,
+      "new_alerts": 1,
+      "accepted": 52,
+      "behavioral_tests": {
+        "status": "passed",
+        "returncode": 0,
+        "tests": 14,
+        "failures": [],
+        "errors": 0,
+        "infrastructure_error": false
+      }
     },
     {
       "provider": "gemini",
@@ -1603,12 +1648,23 @@
       "dataset": "pygoat",
       "condition": "A",
       "repetition": 3,
-      "status": "running",
+      "status": "complete",
       "runs": [
         "gemma-4-26b-a4b-it-A-pygoat-review2-recovery4-r3",
         "gemma-4-26b-a4b-it-A-pygoat-review2-recovery6-r3",
         "gemma-4-26b-a4b-it-A-pygoat-review2-validated-retry2-r3"
-      ]
+      ],
+      "resolved": 41,
+      "new_alerts": 1,
+      "accepted": 50,
+      "behavioral_tests": {
+        "status": "passed",
+        "returncode": 0,
+        "tests": 14,
+        "failures": [],
+        "errors": 0,
+        "infrastructure_error": false
+      }
     },
     {
       "provider": "gemini",
@@ -1693,11 +1749,22 @@
       "dataset": "pygoat",
       "condition": "A_strict",
       "repetition": 1,
-      "status": "interrupted",
+      "status": "complete",
       "runs": [
         "gemma-4-26b-a4b-it-A_strict-pygoat-review2-recovery3-r1",
         "gemma-4-26b-a4b-it-A_strict-pygoat-review2-validated-retry2-r1"
-      ]
+      ],
+      "resolved": 42,
+      "new_alerts": 1,
+      "accepted": 49,
+      "behavioral_tests": {
+        "status": "passed",
+        "returncode": 0,
+        "tests": 14,
+        "failures": [],
+        "errors": 0,
+        "infrastructure_error": false
+      }
     },
     {
       "provider": "gemini",
@@ -7612,8 +7679,21 @@
       "dataset": "pygoat",
       "condition": "A",
       "repetition": 1,
-      "status": "not_run",
-      "runs": []
+      "status": "complete",
+      "runs": [
+        "qwen2.5-coder-3b-instruct-q4km-A-pygoat-review2-validated-r1"
+      ],
+      "resolved": 11,
+      "new_alerts": 0,
+      "accepted": 11,
+      "behavioral_tests": {
+        "status": "passed",
+        "returncode": 0,
+        "tests": 14,
+        "failures": [],
+        "errors": 0,
+        "infrastructure_error": false
+      }
     },
     {
       "provider": "local",
@@ -7621,8 +7701,21 @@
       "dataset": "pygoat",
       "condition": "A",
       "repetition": 2,
-      "status": "not_run",
-      "runs": []
+      "status": "complete",
+      "runs": [
+        "qwen2.5-coder-3b-instruct-q4km-A-pygoat-review2-validated-r2"
+      ],
+      "resolved": 13,
+      "new_alerts": 0,
+      "accepted": 14,
+      "behavioral_tests": {
+        "status": "passed",
+        "returncode": 0,
+        "tests": 14,
+        "failures": [],
+        "errors": 0,
+        "infrastructure_error": false
+      }
     },
     {
       "provider": "local",
@@ -7630,8 +7723,21 @@
       "dataset": "pygoat",
       "condition": "A",
       "repetition": 3,
-      "status": "not_run",
-      "runs": []
+      "status": "complete",
+      "runs": [
+        "qwen2.5-coder-3b-instruct-q4km-A-pygoat-review2-validated-r3"
+      ],
+      "resolved": 13,
+      "new_alerts": 0,
+      "accepted": 13,
+      "behavioral_tests": {
+        "status": "passed",
+        "returncode": 0,
+        "tests": 14,
+        "failures": [],
+        "errors": 0,
+        "infrastructure_error": false
+      }
     },
     {
       "provider": "local",
@@ -7639,8 +7745,21 @@
       "dataset": "pygoat",
       "condition": "B",
       "repetition": 1,
-      "status": "not_run",
-      "runs": []
+      "status": "complete",
+      "runs": [
+        "qwen2.5-coder-3b-instruct-q4km-B-pygoat-review2-validated-r1"
+      ],
+      "resolved": 14,
+      "new_alerts": 0,
+      "accepted": 16,
+      "behavioral_tests": {
+        "status": "passed",
+        "returncode": 0,
+        "tests": 14,
+        "failures": [],
+        "errors": 0,
+        "infrastructure_error": false
+      }
     },
     {
       "provider": "local",
@@ -7648,8 +7767,21 @@
       "dataset": "pygoat",
       "condition": "B",
       "repetition": 2,
-      "status": "not_run",
-      "runs": []
+      "status": "complete",
+      "runs": [
+        "qwen2.5-coder-3b-instruct-q4km-B-pygoat-review2-validated-r2"
+      ],
+      "resolved": 13,
+      "new_alerts": 0,
+      "accepted": 13,
+      "behavioral_tests": {
+        "status": "passed",
+        "returncode": 0,
+        "tests": 14,
+        "failures": [],
+        "errors": 0,
+        "infrastructure_error": false
+      }
     },
     {
       "provider": "local",
@@ -7657,8 +7789,21 @@
       "dataset": "pygoat",
       "condition": "B",
       "repetition": 3,
-      "status": "not_run",
-      "runs": []
+      "status": "complete",
+      "runs": [
+        "qwen2.5-coder-3b-instruct-q4km-B-pygoat-review2-validated-r3"
+      ],
+      "resolved": 14,
+      "new_alerts": 0,
+      "accepted": 15,
+      "behavioral_tests": {
+        "status": "passed",
+        "returncode": 0,
+        "tests": 14,
+        "failures": [],
+        "errors": 0,
+        "infrastructure_error": false
+      }
     },
     {
       "provider": "local",
@@ -7666,8 +7811,21 @@
       "dataset": "pygoat",
       "condition": "A_strict",
       "repetition": 1,
-      "status": "not_run",
-      "runs": []
+      "status": "complete",
+      "runs": [
+        "qwen2.5-coder-3b-instruct-q4km-A_strict-pygoat-review2-validated-r1"
+      ],
+      "resolved": 16,
+      "new_alerts": 0,
+      "accepted": 16,
+      "behavioral_tests": {
+        "status": "passed",
+        "returncode": 0,
+        "tests": 14,
+        "failures": [],
+        "errors": 0,
+        "infrastructure_error": false
+      }
     },
     {
       "provider": "local",
@@ -7675,8 +7833,21 @@
       "dataset": "pygoat",
       "condition": "A_strict",
       "repetition": 2,
-      "status": "not_run",
-      "runs": []
+      "status": "complete",
+      "runs": [
+        "qwen2.5-coder-3b-instruct-q4km-A_strict-pygoat-review2-validated-r2"
+      ],
+      "resolved": 15,
+      "new_alerts": 0,
+      "accepted": 16,
+      "behavioral_tests": {
+        "status": "passed",
+        "returncode": 0,
+        "tests": 14,
+        "failures": [],
+        "errors": 0,
+        "infrastructure_error": false
+      }
     },
     {
       "provider": "local",
@@ -7684,8 +7855,21 @@
       "dataset": "pygoat",
       "condition": "A_strict",
       "repetition": 3,
-      "status": "not_run",
-      "runs": []
+      "status": "complete",
+      "runs": [
+        "qwen2.5-coder-3b-instruct-q4km-A_strict-pygoat-review2-validated-r3"
+      ],
+      "resolved": 14,
+      "new_alerts": 0,
+      "accepted": 15,
+      "behavioral_tests": {
+        "status": "passed",
+        "returncode": 0,
+        "tests": 14,
+        "failures": [],
+        "errors": 0,
+        "infrastructure_error": false
+      }
     },
     {
       "provider": "local",
@@ -7747,8 +7931,21 @@
       "dataset": "pygoat",
       "condition": "C",
       "repetition": 1,
-      "status": "not_run",
-      "runs": []
+      "status": "complete",
+      "runs": [
+        "qwen2.5-coder-3b-instruct-q4km-C-pygoat-review2-validated-r1"
+      ],
+      "resolved": 16,
+      "new_alerts": 0,
+      "accepted": 18,
+      "behavioral_tests": {
+        "status": "passed",
+        "returncode": 0,
+        "tests": 14,
+        "failures": [],
+        "errors": 0,
+        "infrastructure_error": false
+      }
     },
     {
       "provider": "local",
@@ -7756,8 +7953,21 @@
       "dataset": "pygoat",
       "condition": "C",
       "repetition": 2,
-      "status": "not_run",
-      "runs": []
+      "status": "complete",
+      "runs": [
+        "qwen2.5-coder-3b-instruct-q4km-C-pygoat-review2-validated-r2"
+      ],
+      "resolved": 16,
+      "new_alerts": 0,
+      "accepted": 16,
+      "behavioral_tests": {
+        "status": "passed",
+        "returncode": 0,
+        "tests": 14,
+        "failures": [],
+        "errors": 0,
+        "infrastructure_error": false
+      }
     },
     {
       "provider": "local",
@@ -7765,8 +7975,21 @@
       "dataset": "pygoat",
       "condition": "C",
       "repetition": 3,
-      "status": "not_run",
-      "runs": []
+      "status": "complete",
+      "runs": [
+        "qwen2.5-coder-3b-instruct-q4km-C-pygoat-review2-validated-r3"
+      ],
+      "resolved": 16,
+      "new_alerts": 0,
+      "accepted": 16,
+      "behavioral_tests": {
+        "status": "passed",
+        "returncode": 0,
+        "tests": 14,
+        "failures": [],
+        "errors": 0,
+        "infrastructure_error": false
+      }
     },
     {
       "provider": "local",
@@ -8835,8 +9058,21 @@
       "dataset": "pygoat",
       "condition": "B",
       "repetition": 3,
-      "status": "not_run",
-      "runs": []
+      "status": "complete",
+      "runs": [
+        "qwen2.5-coder-7b-instruct-q4km-B-pygoat-review2-validated-r3"
+      ],
+      "resolved": 1,
+      "new_alerts": 0,
+      "accepted": 1,
+      "behavioral_tests": {
+        "status": "passed",
+        "returncode": 0,
+        "tests": 14,
+        "failures": [],
+        "errors": 0,
+        "infrastructure_error": false
+      }
     },
     {
       "provider": "local",
@@ -8955,8 +9191,21 @@
       "dataset": "pygoat",
       "condition": "no_examples",
       "repetition": 3,
-      "status": "not_run",
-      "runs": []
+      "status": "complete",
+      "runs": [
+        "qwen2.5-coder-7b-instruct-q4km-no_examples-pygoat-review2-validated-r3"
+      ],
+      "resolved": 1,
+      "new_alerts": 0,
+      "accepted": 1,
+      "behavioral_tests": {
+        "status": "passed",
+        "returncode": 0,
+        "tests": 14,
+        "failures": [],
+        "errors": 0,
+        "infrastructure_error": false
+      }
     },
     {
       "provider": "local",
@@ -9030,8 +9279,21 @@
       "dataset": "pygoat",
       "condition": "simple",
       "repetition": 1,
-      "status": "not_run",
-      "runs": []
+      "status": "complete",
+      "runs": [
+        "qwen2.5-coder-7b-instruct-q4km-simple-pygoat-review2-validated-r1"
+      ],
+      "resolved": 1,
+      "new_alerts": 0,
+      "accepted": 3,
+      "behavioral_tests": {
+        "status": "passed",
+        "returncode": 0,
+        "tests": 14,
+        "failures": [],
+        "errors": 0,
+        "infrastructure_error": false
+      }
     },
     {
       "provider": "local",

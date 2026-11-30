@@ -1,6 +1,6 @@
 # Corrected free-model study: measured results
 
-Snapshot: 2026-11-09T12:52:45.290689+00:00. **294/420 cells complete**. 126 cells remain unevaluated or interrupted. Planned cells never count as model failures.
+Snapshot: 2026-11-30T13:18:21.154035+00:00. **314/420 cells complete**. 106 cells remain unevaluated or interrupted. Planned cells never count as model failures.
 
 The study uses four pinned Python subjects, five accessible free models, seven conditions and three repetitions per cell. Every model receives an 8,192-token reply cap. Within-model contrasts use the same source, library, tests and patch gates. All four local Qwen models share a family and use Q4_K_M CPU inference; model sizes do not provide five independent architectures.
 
@@ -26,14 +26,14 @@ Rows use completed repetitions only. A missing result is shown as a dash. Partia
 | gemma-4-26b-a4b-it | flask-webgoat | simple | 3 | 47.6% | 42.9%–57.1% | 0.0% | 0 | 0.00 |
 | gemma-4-26b-a4b-it | synthetic | A | 3 | 43.7% | 41.4%–44.8% | 0.0% | 0 | 1.00 |
 | gemma-4-26b-a4b-it | synthetic | B | 1 | 37.9% | — | 0.0% | 0 | 0.00 |
-| gemma-4-26b-a4b-it | synthetic | A_strict | 1 | 37.9% | — | 0.0% | 0 | 1.00 |
+| gemma-4-26b-a4b-it | synthetic | A_strict | 2 | 36.2% | — | 0.0% | 0 | 0.50 |
 | gemma-4-26b-a4b-it | synthetic | no_guidance | 1 | 31.0% | — | 0.0% | 0 | 0.00 |
-| gemma-4-26b-a4b-it | synthetic | no_examples | 0 | — | — | — | 0 | — |
+| gemma-4-26b-a4b-it | synthetic | no_examples | 1 | 41.4% | — | 0.0% | 0 | 0.00 |
 | gemma-4-26b-a4b-it | synthetic | C | 1 | 86.2% | — | 0.0% | 0 | 3.00 |
 | gemma-4-26b-a4b-it | synthetic | simple | 1 | 82.8% | — | 0.0% | 0 | 0.00 |
-| gemma-4-26b-a4b-it | pygoat | A | 1 | 67.7% | — | 0.0% | 0 | 1.00 |
+| gemma-4-26b-a4b-it | pygoat | A | 3 | 66.7% | 66.1%–67.7% | 0.0% | 0 | 1.00 |
 | gemma-4-26b-a4b-it | pygoat | B | 3 | 67.7% | 64.5%–71.0% | 66.7% | 4 | 0.00 |
-| gemma-4-26b-a4b-it | pygoat | A_strict | 2 | 66.1% | — | 0.0% | 0 | 1.50 |
+| gemma-4-26b-a4b-it | pygoat | A_strict | 3 | 66.7% | 64.5%–67.7% | 0.0% | 0 | 1.33 |
 | gemma-4-26b-a4b-it | pygoat | no_guidance | 1 | 71.0% | — | 71.0% | 0 | 0.00 |
 | gemma-4-26b-a4b-it | pygoat | no_examples | 3 | 68.8% | 64.5%–72.6% | 24.2% | 0 | 1.33 |
 | gemma-4-26b-a4b-it | pygoat | C | 3 | 72.0% | 71.0%–74.2% | 0.0% | 0 | 3.00 |
@@ -115,12 +115,12 @@ Rows use completed repetitions only. A missing result is shown as a dash. Partia
 | qwen2.5-coder-3b-instruct-q4km | synthetic | no_examples | 0 | — | — | — | 0 | — |
 | qwen2.5-coder-3b-instruct-q4km | synthetic | C | 0 | — | — | — | 0 | — |
 | qwen2.5-coder-3b-instruct-q4km | synthetic | simple | 0 | — | — | — | 0 | — |
-| qwen2.5-coder-3b-instruct-q4km | pygoat | A | 0 | — | — | — | 0 | — |
-| qwen2.5-coder-3b-instruct-q4km | pygoat | B | 0 | — | — | — | 0 | — |
-| qwen2.5-coder-3b-instruct-q4km | pygoat | A_strict | 0 | — | — | — | 0 | — |
+| qwen2.5-coder-3b-instruct-q4km | pygoat | A | 3 | 19.9% | 17.7%–21.0% | 19.9% | 0 | 0.00 |
+| qwen2.5-coder-3b-instruct-q4km | pygoat | B | 3 | 22.0% | 21.0%–22.6% | 22.0% | 0 | 0.00 |
+| qwen2.5-coder-3b-instruct-q4km | pygoat | A_strict | 3 | 24.2% | 22.6%–25.8% | 24.2% | 0 | 0.00 |
 | qwen2.5-coder-3b-instruct-q4km | pygoat | no_guidance | 0 | — | — | — | 0 | — |
 | qwen2.5-coder-3b-instruct-q4km | pygoat | no_examples | 0 | — | — | — | 0 | — |
-| qwen2.5-coder-3b-instruct-q4km | pygoat | C | 0 | — | — | — | 0 | — |
+| qwen2.5-coder-3b-instruct-q4km | pygoat | C | 3 | 25.8% | 25.8%–25.8% | 25.8% | 0 | 0.00 |
 | qwen2.5-coder-3b-instruct-q4km | pygoat | simple | 0 | — | — | — | 0 | — |
 | qwen2.5-coder-7b-instruct-q4km | vampi | A | 0 | — | — | — | 0 | — |
 | qwen2.5-coder-7b-instruct-q4km | vampi | B | 0 | — | — | — | 0 | — |
@@ -144,20 +144,20 @@ Rows use completed repetitions only. A missing result is shown as a dash. Partia
 | qwen2.5-coder-7b-instruct-q4km | synthetic | C | 0 | — | — | — | 0 | — |
 | qwen2.5-coder-7b-instruct-q4km | synthetic | simple | 0 | — | — | — | 0 | — |
 | qwen2.5-coder-7b-instruct-q4km | pygoat | A | 3 | 0.0% | 0.0%–0.0% | 0.0% | 0 | 0.00 |
-| qwen2.5-coder-7b-instruct-q4km | pygoat | B | 2 | 0.8% | — | 0.8% | 0 | 0.00 |
+| qwen2.5-coder-7b-instruct-q4km | pygoat | B | 3 | 1.1% | 0.0%–1.6% | 1.1% | 0 | 0.00 |
 | qwen2.5-coder-7b-instruct-q4km | pygoat | A_strict | 3 | 0.0% | 0.0%–0.0% | 0.0% | 0 | 0.00 |
 | qwen2.5-coder-7b-instruct-q4km | pygoat | no_guidance | 0 | — | — | — | 0 | — |
-| qwen2.5-coder-7b-instruct-q4km | pygoat | no_examples | 0 | — | — | — | 0 | — |
+| qwen2.5-coder-7b-instruct-q4km | pygoat | no_examples | 1 | 1.6% | — | 1.6% | 0 | 0.00 |
 | qwen2.5-coder-7b-instruct-q4km | pygoat | C | 3 | 0.0% | 0.0%–0.0% | 0.0% | 0 | 0.00 |
-| qwen2.5-coder-7b-instruct-q4km | pygoat | simple | 0 | — | — | — | 0 | — |
+| qwen2.5-coder-7b-instruct-q4km | pygoat | simple | 1 | 1.6% | — | 1.6% | 0 | 0.00 |
 
 ## Tool-agent comparator
 
 | Model | Repetition | SAST resolved | New alerts | New ordinary-test regressions | Behavioral assertions | Turns used / cap |
 |---|---:|---:|---:|---:|---|---:|
-| qwen2.5-coder-7b-instruct-q4km | 1 | 3/7 | 1 | 2 | 0/5 | 8/21 |
-| qwen2.5-coder-7b-instruct-q4km | 2 | 3/7 | 1 | 2 | 0/5 | 8/21 |
-| qwen2.5-coder-7b-instruct-q4km | 3 | 3/7 | 1 | 2 | 0/5 | 8/21 |
+| qwen2.5-coder-7b-instruct-q4km | 1 | 3/7 | 1 | unknown | 0/5 | 8/21 |
+| qwen2.5-coder-7b-instruct-q4km | 2 | 3/7 | 1 | unknown | 0/5 | 8/21 |
+| qwen2.5-coder-7b-instruct-q4km | 3 | 3/7 | 1 | unknown | 0/5 | 8/21 |
 
 The comparator uses the same pinned flask-webgoat input, final CodeQL oracle, tests and reply cap as the corresponding 7B AVR runs. The model chose its tool actions and stopping point within 21 turns. In the recorded comparator patches, deleting a required importable function breaks startup; the ordinary-test and behavioral results expose that failure despite alert removal.
 
