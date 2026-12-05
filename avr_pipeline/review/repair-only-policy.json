@@ -1,0 +1,9 @@
+{
+  "protocol_id": "review2-repair-only-v1",
+  "population": "Cells without a completed outcome in the November 30 review-2 interim snapshot. Start separate trials regardless of historical incomplete status.",
+  "preserved_inputs": "Same pinned benchmark revisions and baseline SARIF, model identities, conditions, guidance library, compact contexts, and 8192 reply-token cap.",
+  "validation": "CodeQL rescan with exact finding-group matching. Parse and compile edited Python files without executing them. Compare declared function and method names, signatures, annotations and decorators with the baseline. Existing inline lint and minimality gates are preserved.",
+  "strict_condition": "A_strict blocks new source check failures. The other conditions monitor source checks at the batch level.",
+  "runtime_measurement": "Application behavior, ordinary test changes, DAST and the original joint security endpoint are unmeasured.",
+  "analysis": "Publish independently. Never pool these outcomes with the frozen review-2 protocol or treat them as original matrix completions."
+}

@@ -88,15 +88,18 @@ def main():
     parser.add_argument('--repetition', type=int, choices=[1, 2, 3], required=True)
     parser.add_argument('--pilot', action='store_true')
     parser.add_argument('--agent', action='store_true', help='Evaluate the tool-agent comparator with the same model assets')
+    parser.add_argument('--repair-only', action='store_true', help='Use the separate source-only validation protocol')
     args = parser.parse_args()
+    if args.repair_only and (args.agent or args.pilot):
+        parser.error('The repair-only study uses full cells with the standard model client')
     if sys.platform != 'linux':
         parser.error('This runner is pinned to Linux amd64')
     protocol = json.loads((ROOT/'review/study-protocol.validated.json').read_text())
     verify_snapshot(ROOT, protocol)
     work = ROOT/'.review-work'
-    tag = 'review2-ci-pilot' if args.pilot else 'review2-validated'
+    tag = 'repair-only-v1' if args.repair_only else 'review2-ci-pilot' if args.pilot else 'review2-validated'
     name = f'{args.model}-{("tool-agent" if args.agent else args.condition)}-{args.dataset}-{tag}-r{args.repetition}'
-    out = ROOT/'review_results'/name
+    out = ROOT/('repair_only_results' if args.repair_only else 'review_results')/name
     out.mkdir(parents=True, exist_ok=False)
     process = None
     code = 1
@@ -165,22 +168,30 @@ def main():
              'packages': sorted(d.metadata['Name']+'=='+d.version for d in distributions() if d.metadata.get('Name')),
              'github_run_id': os.getenv('GITHUB_RUN_ID'), 'github_run_attempt': os.getenv('GITHUB_RUN_ATTEMPT'),
              'github_sha': os.getenv('GITHUB_SHA'), 'spending': 'standard public-repository runner; local model; no API credentials'})
-        cli = [sys.executable, str(ROOT/('review/agent_baseline.py' if args.agent else 'review/runner.py'))]
-        if not args.agent:
+        entry = 'review/repair_only.py' if args.repair_only else 'review/agent_baseline.py' if args.agent else 'review/runner.py'
+        cli = [sys.executable, str(ROOT/entry)]
+        if args.repair_only:
+            cli += ['--dataset', args.dataset]
+        elif not args.agent:
             cli += ['run']
         cli += ['--repo', str(ROOT/'benchmarks'/args.dataset),
                 '--sarif', str(ROOT/f'review_results/baseline-{args.dataset}/scan.sarif'), '--out', str(out),
                 '--provider', 'local', '--model', args.model,
-                '--repetition', str(args.repetition), '--max-tokens', '8192']
-        if not args.agent:
+                '--repetition', str(args.repetition)]
+        if args.repair_only:
+            cli += ['--condition', args.condition]
+        elif not args.agent:
+            cli += ['--max-tokens', '8192']
             cli += ['--condition', args.condition, '--context-profile', 'compact',
                     '--guidance-library', str(ROOT/'llm/guidance_library.review-2.json'), '--rescan']
+        else:
+            cli += ['--max-tokens', '8192']
         if args.pilot:
             cli += ['--limit', '1']
         with (out/'runner.log').open('w', encoding='utf-8') as log:
             code = subprocess.run(cli, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT).returncode
         manifest = json.loads((out/'manifest.json').read_text())
-        if (out/'source/.git').exists():
+        if not args.repair_only and (out/'source/.git').exists():
             (out/'model.patch').write_text(checked(['git', 'diff', '--no-ext-diff'], out/'source'), encoding='utf-8')
         print(json.dumps({'run': name, 'status': manifest.get('status'), 'sast': manifest.get('sast'),
                           'behavioral_tests': manifest.get('behavioral_tests')}, indent=2), flush=True)
@@ -194,7 +205,8 @@ def main():
                 process.wait(timeout=15)
             except subprocess.TimeoutExpired:
                 process.kill()
-        package_evidence(out, work/'ci-evidence')
+        if not args.repair_only:
+            package_evidence(out, work/'ci-evidence')
     raise SystemExit(code)
 
 

@@ -29,6 +29,7 @@ review_results/**/source/
 # Already tracked historical evidence is unaffected. Publish allowlisted exports
 # with review/export_public_summary.py; pinned baseline inputs remain versioned.
 review_results/*
+repair_only_results/
 !review_results/baseline-*/
 review_results/baseline-*/*
 !review_results/baseline-*/*.json

@@ -1,0 +1,79 @@
+name: Review-2 repair-only supplement
+on:
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: Run one full cell before starting the remainder
+        type: choice
+        options: [first, rest]
+        default: first
+permissions:
+  contents: read
+concurrency:
+  group: avr-repair-only-${{ inputs.batch }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    outputs:
+      cells: ${{ steps.plan.outputs.cells }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.14'
+      - id: plan
+        working-directory: avr_pipeline
+        env:
+          BATCH: ${{ inputs.batch }}
+        run: python review/repair_only_plan.py --provider local --batch "$BATCH" --github-output >> "$GITHUB_OUTPUT"
+  evaluate:
+    needs: plan
+    if: needs.plan.outputs.cells != '[]' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: true
+      max-parallel: 8
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.cells) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.14'
+      - uses: actions/cache@v4
+        with:
+          path: avr_pipeline/.review-work/llama-linux.tar.gz
+          key: avr-llama-b12182-linux-c1dbfdb9
+      - uses: actions/cache@v4
+        with:
+          path: avr_pipeline/.review-work/codeql-linux64.zip
+          key: avr-codeql-2.27.4-linux-393bf92b
+      - uses: actions/cache@v4
+        with:
+          path: avr_pipeline/.review-work/ci-models
+          key: avr-review2-weights-${{ matrix.model }}
+      - run: python -m pip install -r avr_pipeline/requirements-lock.txt
+      - name: Generate repairs and run source-only validation
+        working-directory: avr_pipeline
+        env:
+          STUDY_MODEL: ${{ matrix.model }}
+          STUDY_DATASET: ${{ matrix.dataset }}
+          STUDY_CONDITION: ${{ matrix.condition }}
+          STUDY_REPETITION: ${{ matrix.repetition }}
+        run: >-
+          python review/ci_local_study.py --repair-only
+          --model "$STUDY_MODEL" --dataset "$STUDY_DATASET"
+          --condition "$STUDY_CONDITION" --repetition "$STUDY_REPETITION"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: repair-only-${{ matrix.model }}-${{ matrix.dataset }}-${{ matrix.condition }}-r${{ matrix.repetition }}
+          retention-days: 1
+          path: avr_pipeline/repair_only_results/*/repair-only-report.json
