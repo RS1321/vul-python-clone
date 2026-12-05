@@ -1,0 +1,56 @@
+name: Preload the Qwen 7B study model
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: avr-repair-only-cache-7b
+  cancel-in-progress: false
+jobs:
+  preload:
+    if: github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 0ae49e1754a2b1cd589ce4c36aab558c6689af5c
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.14'
+      - uses: actions/cache@v4
+        with:
+          path: avr_pipeline/.review-work/ci-models
+          key: avr-review2-weights-qwen2.5-coder-7b-instruct-q4km
+      - name: Download and verify the pinned weights
+        working-directory: avr_pipeline
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+          import subprocess
+
+          assets = json.loads(Path('review/local-study-assets.json').read_text(encoding='utf-8'))
+          asset = assets['models']['qwen2.5-coder-7b-instruct-q4km']
+          target = Path('.review-work/ci-models') / asset['file']
+          target.parent.mkdir(parents=True, exist_ok=True)
+          if not target.exists():
+              url = f"https://huggingface.co/{asset['repo']}/resolve/{asset['revision']}/{asset['file']}"
+              pending = target.with_suffix('.partial')
+              subprocess.run([
+                  'curl', '--fail', '--location', '--silent', '--show-error',
+                  '--connect-timeout', '30', '--max-time', '900',
+                  '--retry', '3', '--retry-max-time', '900', '--output', str(pending), url,
+              ], check=True)
+          else:
+              pending = target
+          with pending.open('rb') as stream:
+              observed = hashlib.file_digest(stream, 'sha256').hexdigest()
+          if observed != asset['sha256']:
+              raise SystemExit('Pinned Qwen 7B weight checksum mismatch')
+          if pending != target:
+              pending.replace(target)
+          print('Pinned 7B weights verified.')
+          PY
