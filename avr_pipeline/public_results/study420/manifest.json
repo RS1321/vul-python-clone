@@ -1,0 +1,59 @@
+{
+  "conditions": [
+    "A",
+    "B",
+    "no_guidance",
+    "no_examples",
+    "C",
+    "simple",
+    "A_strict"
+  ],
+  "files": [
+    {
+      "bytes": 68470,
+      "path": "run_results.csv",
+      "sha256": "acad5d498c3286db41a8ebd6a3d5539d5d37dc459741968ad8986283984241df"
+    },
+    {
+      "bytes": 50675,
+      "path": "finding_outcomes.csv.gz",
+      "sha256": "1ac819aeddf4a3113a93fa44c8b9f1eff45b936c43a6ff1d9609a2fca17aa942"
+    },
+    {
+      "bytes": 687,
+      "path": "summary_by_model.csv",
+      "sha256": "d65ae9ebab1151922968be2eefebfb6bd4cfd50f45366222fbb306bbb7f5ccce"
+    },
+    {
+      "bytes": 11927,
+      "path": "summary_by_condition.csv",
+      "sha256": "22628a82d2e2b5cd6541de812cc5891c6d40f1fddf9afa7cb90c24323566d3d0"
+    },
+    {
+      "bytes": 232820,
+      "path": "configurations.json",
+      "sha256": "b2f10f0020f8aedb65d9a56a2aa4926d8794cbabe0e609a6adcec422d656c3bf"
+    },
+    {
+      "bytes": 1078,
+      "path": "dataset_pins.json",
+      "sha256": "d7898d7281a594deccd47c3d5510abd2e0e8f4ea0bd9bdf1aa7b68572879bd89"
+    }
+  ],
+  "finding_outcomes": 10605,
+  "models": {
+    "google/gemma-4-26b-a4b-it-qat-q4_0": "Local Gemma 4 26B-A4B",
+    "qwen2.5-coder-0.5b-instruct-q4km": "Qwen2.5-Coder 0.5B",
+    "qwen2.5-coder-1.5b-instruct-q4km": "Qwen2.5-Coder 1.5B",
+    "qwen2.5-coder-3b-instruct-q4km": "Qwen2.5-Coder 3B",
+    "qwen2.5-coder-7b-instruct-q4km": "Qwen2.5-Coder 7B"
+  },
+  "original_review2_status_sha256": "f6c2a632d65c9499ac04dfb4458558d8cc9bf64ba3e0cf77bc7065ae0645275e",
+  "protocols": {
+    "R2": "Original Review-2 Qwen with runtime outcomes where measured",
+    "SO-Gemma": "Source-only matrix with the pinned local Gemma checkpoint",
+    "SO-Qwen": "Source-only Qwen follow-up for previously incomplete settings"
+  },
+  "runs": 420,
+  "study": "AVR-420-v1"
+}

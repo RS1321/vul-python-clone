@@ -1,9 +1,9 @@
-# Review-2 repair-only supplement
+# Review-2 source-only supplement
 
-The November 30 review-2 interim report records 314 of 420 completed cells. This supplement selects the other 106 identities from that exact status snapshot and gives them a separate protocol. The earlier status, results and checkpoints remain independent.
+The original November 30 Review-2 snapshot records 314 of 420 completed cells under its original protocol. It remains frozen as historical evidence.
 
-Both protocols use the pinned source revisions, baseline SARIF, model identifiers, conditions, compact context, review-2 library and 8192 reply token limit. The supplement runs the same CodeQL comparison and preserves the existing inline minimality and lint gates. Its regression check parses and compiles edited Python sources and compares declared function and method signatures and decorators with the baseline. The strict condition blocks new source check failures.
+The final 420-run export uses all 243 original Review-2 Qwen runs, the 93 completed source-only Qwen follow-ups, and the full 84-run source-only local Gemma matrix. It reports each run under its own protocol. The 71 original hosted Gemma records remain part of the frozen snapshot.
 
-The supplement measures whether CodeQL findings disappear and whether selected source contracts change. The source check cannot establish runtime compatibility, security behavior or the original joint endpoint. Those fields remain unmeasured. Comparisons are descriptive for these 106 selected cells and must not be pooled into the original factorial estimates.
+The source-only protocol uses the same input pins, baseline SARIF, compact context, frozen library, reply cap, and CodeQL comparison. It compiles edited Python source and compares declared function and method signatures and decorators. The strict condition blocks new source-check failures. Runtime behaviour and the joint security endpoint are unmeasured.
 
-The GitHub Actions workflow first offers one full Qwen cell to verify the path on the hosted runner. The second batch covers the other 92 Qwen cells. It exports only the filtered outcome report for each cell. Local Gemma runs use the same source validation and keep their local checkpoints and worker logs within the supplement directory.
+See the [final results](../public_results/study420/RESULTS.md) and [reproduction guide](STUDY_420.md).

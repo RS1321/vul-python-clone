@@ -13,9 +13,15 @@ from review.repair_only import PROTOCOL
 from review.repair_only_plan import plan
 from review.runner import dump
 
+RETRY_DELAYS = (60, 120, 240)
+
 
 def read(path):
     return json.loads(path.read_text(encoding='utf-8')) if path.is_file() else {}
+
+
+def run_name(cell):
+    return f"{cell['model']}-{cell['condition']}-{cell['dataset']}-repair-only-v1-r{cell['repetition']}"
 
 
 def main():
@@ -33,7 +39,7 @@ def main():
     state = read(progress) or {'protocol_id': PROTOCOL, 'cells': {}}
     for cell in cells:
         model, dataset, condition, repetition = (cell[key] for key in ('model', 'dataset', 'condition', 'repetition'))
-        name = f'{model}-{condition}-{dataset}-repair-only-v1-r{repetition}'
+        name = run_name(cell)
         out = args.out / name
         out.mkdir(parents=True, exist_ok=True)
         record = state['cells'].setdefault(name, dict(cell, status='not_run', attempts=0))
